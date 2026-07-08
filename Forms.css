@@ -1,0 +1,21 @@
+form {
+    color: rebeccapurple;
+    background-color:thistle; 
+    padding: 30px; 
+    padding-bottom: 40px; 
+    border: 2px solid plum;    
+    width: 350px; 
+    margin: 20px auto;         
+}
+form button {
+    background-color: plum;
+    color: black;
+    border: none;
+    padding: 12px;
+    font-weight: bold;
+    width: 100%;
+    margin-bottom: 10px;
+}
+form button:hover {
+    background-color: lightpink; 
+}

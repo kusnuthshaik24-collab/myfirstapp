@@ -1,0 +1,20 @@
+.sidenavdiv{
+    text-align: left;
+        border:2px solid plum; 
+        height:410px;
+        width:370px;
+        background-color: blue;
+        padding-bottom: 30px;
+
+}
+.Navlinkdiv{
+    border:2px solid plum;
+    margin:10px;
+    background-color: blueviolet;
+
+}
+.sidenavlink{
+    text-decoration:none;
+    color:aqua;
+
+}
