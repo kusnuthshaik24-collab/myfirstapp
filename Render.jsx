@@ -1,3 +1,4 @@
+import {useEffect,useState} from "react";
 function Render(){
 
 
@@ -20,8 +21,19 @@ function Render(){
     { id: 16, name: "Converse Sneakers", price: 2499 }
   ];
 
+  const [ddata,setDdata]=useState([])
 
+useEffect(()=>{
+    fetch("http://localhost:3004/post1/getusers")
+    .then(res=>res.json())
+    .then(data=>setDdata(data))
+    .catch(err=>console.log(err))
+},[])
+useEffect( ()=>{
+    console.log(ddata)
+},[ddata])
     return (<div>
+        <h1>List Rendering</h1>
         <ol>
             {
                 products.map(
@@ -53,12 +65,29 @@ function Render(){
             }
         </table>
         <h1>Card</h1>
-        <div style={{"border":"2px solid red","borderRadius":"10px","height":"200px","width":"200px","backgroundColor":"plum"}}>
+        <div style={{"border":"2px solid red",
+            "borderRadius":"10px",
+            "height":"200px",
+            "width":"200px",
+            "backgroundColor":"plum"}}>
             <h1>I am Card</h1>
         </div>
-
-
-
-    </div>)
+        <h1>Dynamic </h1>
+        <h1>List Rendering</h1>
+        <ol>
+            {
+                ddata.map(
+                    (dd)=>(
+                        <li key={dd._id}>
+                            {dd.name},
+                            {dd.age},
+                            {dd.email}
+                        </li>
+                    )
+                )
+            }
+        </ol>
+    </div>
+    )
 }
 export default Render
